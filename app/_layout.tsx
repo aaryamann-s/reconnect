@@ -1,24 +1,23 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { DBProvider } from "@/providers/DBContext";
+import { Stack } from "expo-router";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+    <DBProvider>
+      <Stack
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: "#FAEDCA",
+          },
+          headerTitleStyle: {
+            fontWeight: "bold",
+            fontSize: 24,
+          },
+        }}
+      >
+        <Stack.Screen name="index" options={{ title: "Reconnect" }} />
+        <Stack.Screen name="addContact" options={{ title: "Add Contact" }} />
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    </DBProvider>
   );
 }
